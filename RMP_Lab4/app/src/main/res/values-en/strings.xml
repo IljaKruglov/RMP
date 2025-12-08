@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">UTC Clock</string>
+    <string name="title_main">UTC Clock with Offset</string>
+    <string name="title_settings">UTC Offset Settings</string>
+    <string name="utc_time">Current UTC Time: %s</string>
+    <string name="offset_time">Time with offset: %s</string>
+    <string name="offset_format">(%s:%02d)</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="label_hours">Hours:</string>
+    <string name="label_minutes">Minutes:</string>
+    <string name="offset_label">Time offset:</string>
+</resources>

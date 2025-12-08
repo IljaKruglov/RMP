@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Graphics Editor</string>
+    <string name="draw_line">Line</string>
+    <string name="draw_hexagon">Hexagon</string>
+    <string name="save_image">Save</string>
+    <string name="clear_canvas">Clear</string>
+    <string name="rotation">Rotation</string>
+    <string name="rotation_enabled">Rotation enabled</string>
+    <string name="image_saved">Image saved</string>
+</resources>

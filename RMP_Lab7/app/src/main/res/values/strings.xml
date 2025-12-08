@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Путевые заметки</string>
+    <string name="hint_title">Заголовок</string>
+    <string name="hint_date">Дата</string>
+    <string name="hint_place">Место</string>
+    <string name="hint_emotion">Эмоция (например: :-))) или ужас!)</string>
+    <string name="hint_text">Текст заметки</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_update">Обновить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_edit">Редактировать</string>
+    <string name="btn_delete">Удалить</string>
+    <string name="btn_add">+</string>
+    <string name="btn_pick_date">Выбрать дату</string>
+    <string name="no_emotion">Эмоция не указана</string>
+    <string name="no_date_selected">Дата не выбрана</string>
+    <string name="note_deleted">Заметка удалена</string>
+    <string name="select_date">Выберите дату</string>
+    <string name="pick_date">Выбрать дату</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="edit">Редактировать</string>
+    <string name="delete">Удалить</string>
+    <string name="add_note">Добавить заметку</string>
+    <string name="edit_note">Редактировать заметку</string>
+    <string name="note_list">Список заметок</string>
+    <string name="note_detail">Детали заметки</string>
+    <string name="date_format">dd.MM.yyyy</string>
+    <string name="empty_list">Список заметок пуст</string>
+    <string name="required_field">Обязательное поле</string>
+    <string name="confirm_delete">Удалить заметку?</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="error">Ошибка</string>
+    <string name="success">Успешно</string>
+</resources>

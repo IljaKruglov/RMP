@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/padding_standard"
+    android:gravity="center_horizontal">
+
+
+    <TextView
+        android:id="@+id/fullNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/country_name_full"
+        android:textSize="@dimen/text_size_large"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/margin_between_items" />
+
+
+    <TextView
+        android:id="@+id/shortNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/country_name_short"
+        android:textSize="@dimen/text_size_medium"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/margin_between_items" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/flag_title"
+        android:textSize="@dimen/text_size_medium"
+        android:layout_marginBottom="8dp" />
+
+
+    <ImageView
+        android:id="@+id/flagImageView"
+        android:layout_width="@dimen/image_size"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_between_items"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/flag_title"
+        android:src="@drawable/brazil_flag" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/coat_of_arms_title"
+        android:textSize="@dimen/text_size_medium"
+        android:layout_marginBottom="8dp" />
+
+    <ImageView
+        android:id="@+id/coatOfArmsImageView"
+        android:layout_width="@dimen/image_size"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/coat_of_arms_title"
+        android:src="@drawable/brazil_coat_of_arms"
+        android:adjustViewBounds="true" />
+
+</LinearLayout>

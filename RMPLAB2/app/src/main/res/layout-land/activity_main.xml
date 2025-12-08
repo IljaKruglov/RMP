@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="@dimen/padding_standard"
+    android:gravity="center_horizontal">
+
+    <!-- Полное название страны -->
+    <TextView
+        android:id="@+id/fullNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/country_name_full"
+        android:textSize="@dimen/text_size_large"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/margin_between_items" />
+
+    <!-- Краткое название страны -->
+    <TextView
+        android:id="@+id/shortNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/country_name_short"
+        android:textSize="@dimen/text_size_medium"
+        android:gravity="center"
+        android:layout_marginBottom="@dimen/margin_between_items" />
+
+    <!-- Горизонтальный контейнер для флага и герба -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="2">
+
+        <!-- Контейнер для флага -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/flag_title"
+                android:textSize="@dimen/text_size_medium"
+                android:layout_marginBottom="8dp" />
+
+            <ImageView
+                android:id="@+id/flagImageView"
+                android:layout_width="@dimen/image_size"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/flag_title"
+                android:src="@drawable/brazil_flag"
+                android:adjustViewBounds="true" />
+
+        </LinearLayout>
+
+        <!-- Контейнер для герба -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/coat_of_arms_title"
+                android:textSize="@dimen/text_size_medium"
+                android:layout_marginBottom="8dp" />
+
+            <ImageView
+                android:id="@+id/coatOfArmsImageView"
+                android:layout_width="@dimen/image_size"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/coat_of_arms_title"
+                android:src="@drawable/brazil_coat_of_arms"
+                android:adjustViewBounds="true" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

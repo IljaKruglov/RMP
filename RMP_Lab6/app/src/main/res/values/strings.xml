@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Графический редактор</string>
+    <string name="draw_line">Линия</string>
+    <string name="draw_hexagon">Шестиугольник</string>
+    <string name="save_image">Сохранить</string>
+    <string name="clear_canvas">Очистить</string>
+    <string name="rotation">Вращение</string>
+    <string name="rotation_enabled">Вращение включено</string>
+    <string name="image_saved">Изображение сохранено</string>
+</resources>

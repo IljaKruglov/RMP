@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">RMP LAB2</string>
+    <string name="country_name_full">Федеративная Республика Бразилия</string>
+    <string name="country_name_short">Бразилия</string>
+    <string name="flag_title">Флаг Бразилии</string>
+    <string name="coat_of_arms_title">Герб Бразилии</string>
+</resources>

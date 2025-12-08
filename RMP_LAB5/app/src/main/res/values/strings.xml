@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Сортировка вставками</string>
+    <string name="enter_n">Введите число N:</string>
+    <string name="generate_button">Сгенерировать и сортировать</string>
+    <string name="original_array">Исходный массив:</string>
+    <string name="sorted_array">Отсортированный массив:</string>
+</resources>

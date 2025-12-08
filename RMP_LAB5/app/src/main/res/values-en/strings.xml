@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Insertion Sort</string>
+    <string name="enter_n">Enter number N:</string>
+    <string name="generate_button">Generate and Sort</string>
+    <string name="original_array">Original array:</string>
+    <string name="sorted_array">Sorted array:</string>
+</resources>

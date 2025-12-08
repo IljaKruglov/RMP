@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Brazil National Symbols</string>
+    <string name="country_name_full">Federative Republic of Brazil</string>
+    <string name="country_name_short">Brazil</string>
+    <string name="flag_title">Flag of Brazil</string>
+    <string name="coat_of_arms_title">Coat of Arms of Brazil</string>
+</resources>

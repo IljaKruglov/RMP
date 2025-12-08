@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F0F0">
+
+    <!-- Горизонтальная панель кнопок (на месте тестовой кнопки) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#E0E0E0"
+        android:layout_margin="4dp">
+
+        <Button
+            android:id="@+id/btn_line"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/draw_line"
+            android:textSize="12sp"
+            android:background="#2196F3"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_hexagon"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/draw_hexagon"
+            android:textSize="12sp"
+            android:background="#2196F3"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/save_image"
+            android:textSize="12sp"
+            android:background="#4CAF50"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_clear"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/clear_canvas"
+            android:textSize="12sp"
+            android:background="#FF5722"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btn_rotation"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:layout_margin="2dp"
+            android:text="@string/rotation"
+            android:textSize="12sp"
+            android:background="#9C27B0"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+
+    <!-- Область рисования -->
+    <com.example.rmp_lab6.DrawingView
+        android:id="@+id/drawing_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FFFFFF"
+        android:layout_margin="4dp" />
+
+</LinearLayout>

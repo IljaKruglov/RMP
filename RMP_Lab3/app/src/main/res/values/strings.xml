@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Калькулятор ИМТ</string>
+    <string name="weight_label">Вес (кг)</string>
+    <string name="height_label">Рост (см)</string>
+    <string name="calculate_button">Рассчитать</string>
+    <string name="result_label">Индекс массы тела</string>
+    <string name="underweight">Недостаточный вес</string>
+    <string name="normal">Нормальный вес</string>
+    <string name="overweight">Избыточный вес</string>
+    <string name="obesity">Ожирение</string>
+</resources>
