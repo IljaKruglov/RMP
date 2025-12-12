@@ -3,54 +3,40 @@ package com.example.kr;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.kr.models.User;
+import com.example.kr.network.ApiClient;
+import com.example.kr.network.ApiService;
+import com.example.kr.network.responses.LoginResponse;
 import com.example.kr.utils.SessionManager;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import java.util.HashMap;
+import java.util.Map;
 
 public class LoginActivity extends AppCompatActivity {
-
-    // Объявляем переменные для компонентов
     private EditText etEmail, etPassword;
     private Button btnLogin;
     private TextView tvRegister, tvError;
     private ProgressBar progressBar;
     private SessionManager sessionManager;
-
-    // Тег для логирования
-    private static final String TAG = "LoginActivity";
+    private ApiService apiService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        // Проверяем, авторизован ли пользователь
         sessionManager = new SessionManager(this);
+        apiService = ApiClient.getClient().create(ApiService.class);
+
         if (sessionManager.isLoggedIn()) {
-            // Если уже авторизован, переходим на главную страницу
             navigateToMainActivity();
             return;
         }
-
-        // Инициализируем View элементы
-        initViews();
-
-        // Настраиваем слушатели событий
-        setupListeners();
-    }
-
-    /**
-     * Инициализация всех View компонентов
-     */
-    private void initViews() {
-        Log.d(TAG, "Инициализация View компонентов");
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
@@ -58,169 +44,84 @@ public class LoginActivity extends AppCompatActivity {
         tvRegister = findViewById(R.id.tvRegister);
         tvError = findViewById(R.id.tvError);
         progressBar = findViewById(R.id.progressBar);
+
+        btnLogin.setOnClickListener(v -> attemptLogin());
+        tvRegister.setOnClickListener(v -> startActivity(new Intent(LoginActivity.this, RegistrationActivity.class)));
     }
 
-    /**
-     * Настройка слушателей событий
-     */
-    private void setupListeners() {
-        Log.d(TAG, "Настройка слушателей событий");
-
-        // Обработчик нажатия на кнопку "Войти"
-        btnLogin.setOnClickListener(v -> {
-            Log.d(TAG, "Нажата кнопка Войти");
-            attemptLogin();
-        });
-
-        // Обработчик нажатия на ссылку "Зарегистрироваться"
-        tvRegister.setOnClickListener(v -> {
-            Log.d(TAG, "Нажата ссылка Зарегистрироваться");
-            // Пока просто переходим на главную страницу
-            // В будущем можно добавить RegistrationActivity
-            navigateToMainActivity();
-        });
-    }
-
-    /**
-     * Попытка входа в систему
-     */
     private void attemptLogin() {
-        Log.d(TAG, "Попытка входа в систему");
-
-        // Сбрасываем ошибки
         tvError.setVisibility(View.GONE);
-
-        // Получаем данные из полей ввода
         String email = etEmail.getText().toString().trim();
-        String password = etPassword.getText().toString().trim();
+        String password = etPassword.getText().toString();
 
-        // Проверяем валидность данных
-        if (TextUtils.isEmpty(email)) {
-            showError("Введите email");
-            return;
-        }
+        if (TextUtils.isEmpty(email)) { showError("Введите email"); return; }
+        if (TextUtils.isEmpty(password)) { showError("Введите пароль"); return; }
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) { showError("Введите корректный email"); return; }
 
-        if (TextUtils.isEmpty(password)) {
-            showError("Введите пароль");
-            return;
-        }
-
-        if (!isEmailValid(email)) {
-            showError("Введите корректный email");
-            return;
-        }
-
-        if (password.length() < 6) {
-            showError("Пароль должен содержать минимум 6 символов");
-            return;
-        }
-
-        // Показываем индикатор загрузки
         showProgress(true);
 
-        // Имитация асинхронного запроса к серверу
-        // В реальном приложении здесь был бы API вызов
-        simulateLoginRequest(email, password);
-    }
+        Map<String,String> body = new HashMap<>();
+        body.put("email", email);
+        body.put("password", password);
 
-    /**
-     * Проверка валидности email
-     */
-    private boolean isEmailValid(String email) {
-        return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches();
-    }
-
-    /**
-     * Имитация запроса на сервер для входа
-     */
-    private void simulateLoginRequest(final String email, final String password) {
-        Log.d(TAG, "Имитация запроса на вход для email: " + email);
-
-        // Имитируем задержку сети
-        etEmail.postDelayed(() -> {
-            // Тестовые данные для входа
-            if (email.equals("test@example.com") && password.equals("123456")) {
-                // Успешный вход
-                handleLoginSuccess(email);
-            } else {
-                // Неправильные данные
-                handleLoginFailure("Неверный email или пароль");
+        apiService.login(body).enqueue(new Callback<LoginResponse>() {
+            @Override
+            public void onResponse(Call<LoginResponse> call, Response<LoginResponse> response) {
+                showProgress(false);
+                if (!response.isSuccessful() || response.body() == null) {
+                    showError("Ошибка сервера");
+                    return;
+                }
+                LoginResponse res = response.body();
+                if (res.status) {
+                    User user = res.user;
+                    sessionManager.createLoginSession(user, res.token);
+                    sessionManager.saveUserCredentials(email, password);
+                    Toast.makeText(LoginActivity.this, "Добро пожаловать, " + (user.getFirstName()!=null?user.getFirstName():""), Toast.LENGTH_SHORT).show();
+                    navigateToMainActivity();
+                } else {
+                    showError(res.message != null ? res.message : "Неверный email или пароль");
+                }
             }
-        }, 1500);
+
+            @Override
+            public void onFailure(Call<LoginResponse> call, Throwable t) {
+                showProgress(false);
+                String savedEmail = sessionManager.getSavedEmail();
+                String savedPassword = sessionManager.getSavedPassword();
+                if (savedEmail != null && savedEmail.equals(email) && savedPassword != null && savedPassword.equals(password)) {
+                    User user = new User();
+                    user.setId(1);
+                    user.setFirstName("Тестовый");
+                    user.setLastName("Пользователь");
+                    user.setEmail(email);
+                    sessionManager.createLoginSession(user, null);
+                    Toast.makeText(LoginActivity.this, "Вход (локально) успешен", Toast.LENGTH_SHORT).show();
+                    navigateToMainActivity();
+                    return;
+                }
+                showError("Ошибка сети: " + t.getMessage());
+            }
+        });
     }
 
-    /**
-     * Обработка успешного входа
-     */
-    private void handleLoginSuccess(String email) {
-        Log.d(TAG, "Успешный вход для email: " + email);
-
-        // Скрываем индикатор загрузки
-        showProgress(false);
-
-        // Создаем тестового пользователя
-        User user = new User();
-        user.setId(1);
-        user.setFirstName("Тестовый");
-        user.setLastName("Пользователь");
-        user.setEmail(email);
-        user.setAvatar(null);
-
-        // Сохраняем сессию
-        sessionManager.createLoginSession(user);
-
-        // Показываем сообщение об успехе
-        Toast.makeText(this, "Добро пожаловать!", Toast.LENGTH_SHORT).show();
-
-        // Переходим на главную страницу
-        navigateToMainActivity();
-    }
-
-    /**
-     * Обработка неудачного входа
-     */
-    private void handleLoginFailure(String errorMessage) {
-        Log.d(TAG, "Ошибка входа: " + errorMessage);
-
-        // Скрываем индикатор загрузки
-        showProgress(false);
-
-        // Показываем ошибку
-        showError(errorMessage);
-    }
-
-    /**
-     * Показать/скрыть индикатор загрузки
-     */
     private void showProgress(boolean show) {
         progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
         btnLogin.setEnabled(!show);
-        btnLogin.setAlpha(show ? 0.5f : 1.0f);
+        btnLogin.setAlpha(show ? 0.5f : 1f);
         tvRegister.setEnabled(!show);
-        tvRegister.setAlpha(show ? 0.5f : 1.0f);
+        tvRegister.setAlpha(show ? 0.5f : 1f);
     }
 
-    /**
-     * Показать сообщение об ошибке
-     */
-    private void showError(String errorMessage) {
-        tvError.setText(errorMessage);
+    private void showError(String text) {
+        tvError.setText(text);
         tvError.setVisibility(View.VISIBLE);
     }
 
-    /**
-     * Переход на главную страницу
-     */
     private void navigateToMainActivity() {
-        Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(intent);
+        Intent i = new Intent(LoginActivity.this, MainActivity.class);
+        i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(i);
         finish();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        Log.d(TAG, "LoginActivity onDestroy");
     }
 }

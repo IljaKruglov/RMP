@@ -1,29 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Основные цвета -->
-    <color name="primary">#4361ee</color>
-    <color name="secondary">#3f37c9</color>
-    <color name="dark">#1a1a2e</color>
-    <color name="light">#f5f7fa</color>
-
-    <!-- Статусные цвета -->
-    <color name="success">#28a745</color>
-    <color name="danger">#dc3545</color>
-    <color name="warning">#ffc107</color>
-
-    <!-- Базовые цвета -->
-    <color name="white">#FFFFFFFF</color>
-    <color name="black">#FF000000</color>
-
-    <!-- Серые оттенки -->
-    <color name="gray_100">#f8f9fa</color>
-    <color name="gray_200">#e9ecef</color>
-    <color name="gray_500">#6c757d</color>
-    <color name="gray_700">#495057</color>
-    <color name="gray_800">#343a40</color>
-
-    <!-- Цвета для текста -->
-    <color name="text_primary">#1a1a2e</color>
-    <color name="text_secondary">#495057</color>
-    <color name="text_light">#f8f9fa</color>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_variant">#1565C0</color>
+    <color name="secondary">#FFB300</color>
+    <color name="light">#FFFFFF</color>
+    <color name="dark">#222222</color>
+    <color name="white">#FFFFFF</color>
+    <color name="muted">#757575</color>
+    <color name="danger">#D32F2F</color>
+    <color name="success">#388E3C</color>
 </resources>
