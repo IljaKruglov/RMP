@@ -37,7 +37,6 @@ public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonView
     public void onBindViewHolder(@NonNull LessonViewHolder holder, int position) {
         Lesson lesson = lessonList.get(position);
         holder.tvTitle.setText(lesson.getTitle());
-        holder.tvSection.setText(lesson.getSection());
         holder.lessonContainer.setOnClickListener(v -> {
             Intent intent = new Intent(context, LessonActivity.class);
             String json = new Gson().toJson(lesson);

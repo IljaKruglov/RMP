@@ -2,100 +2,76 @@ package com.example.kr;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.*;
+import android.widget.Button;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.kr.models.Lesson;
-import com.example.kr.network.ApiClient;
-import com.example.kr.network.ApiService;
-import com.example.kr.network.responses.LessonsResponse;
-import com.example.kr.utils.SessionManager;
+
 import java.util.ArrayList;
 import java.util.List;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 
 public class MainActivity extends AppCompatActivity {
 
-    private RecyclerView rvLessons;
-    private ProgressBar progressBar;
-    private TextView tvEmpty;
-    private LessonAdapter adapter;
-    private List<Lesson> lessonList = new ArrayList<>();
-    private ApiService apiService;
-    private SessionManager sessionManager;
+    private RecyclerView rvSection1, rvSection2, rvSection3, rvFinal;
     private Button btnProfile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        apiService = ApiClient.getClient().create(ApiService.class);
-        sessionManager = new SessionManager(this);
 
-        rvLessons = findViewById(R.id.rvLessons);
-        progressBar = findViewById(R.id.progressBar);
-        tvEmpty = findViewById(R.id.tvEmpty);
         btnProfile = findViewById(R.id.btnProfile);
 
-        rvLessons.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new LessonAdapter(this, lessonList);
-        rvLessons.setAdapter(adapter);
+        rvSection1 = findViewById(R.id.rvSection1);
+        rvSection2 = findViewById(R.id.rvSection2);
+        rvSection3 = findViewById(R.id.rvSection3);
+        rvFinal   = findViewById(R.id.rvFinalSection);
 
-        btnProfile.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PersonalAccountActivity.class)));
+        setupRecycler(rvSection1, getSection1());
+        setupRecycler(rvSection2, getSection2());
+        setupRecycler(rvSection3, getSection3());
+        setupRecycler(rvFinal,   getFinalSection());
 
-        loadLessons();
+        btnProfile.setOnClickListener(v ->
+                startActivity(new Intent(this, PersonalAccountActivity.class))
+        );
     }
 
-    private void loadLessons() {
-        showLoading(true);
-        apiService.getLessons().enqueue(new Callback<LessonsResponse>() {
-            @Override
-            public void onResponse(Call<LessonsResponse> call, Response<LessonsResponse> response) {
-                showLoading(false);
-                if (!response.isSuccessful() || response.body() == null) {
-                    showError("Ошибка получения уроков");
-                    return;
-                }
-                LessonsResponse res = response.body();
-                if (res.status && res.lessons != null && !res.lessons.isEmpty()) {
-                    lessonList.clear();
-                    lessonList.addAll(res.lessons);
-                    adapter.notifyDataSetChanged();
-                    showList();
-                } else {
-                    showEmpty("Уроки не найдены");
-            }
-            }
-
-            @Override
-            public void onFailure(Call<LessonsResponse> call, Throwable t) {
-                showLoading(false);
-                showError("Ошибка сети: " + t.getMessage());
-                showEmpty("Не удалось загрузить уроки");
-            }
-        });
+    private void setupRecycler(RecyclerView rv, List<Lesson> lessons) {
+        rv.setLayoutManager(new LinearLayoutManager(this));
+        rv.setAdapter(new LessonAdapter(this, lessons));
+        rv.setNestedScrollingEnabled(false);
     }
 
-    private void showLoading(boolean show) {
-        progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
+    // ====== ЛОКАЛЬНЫЕ ДАННЫЕ ======
+
+    private List<Lesson> getSection1() {
+        List<Lesson> list = new ArrayList<>();
+        list.add(new Lesson(1, "Что такое программирование"));
+        list.add(new Lesson(2, "Первая программа"));
+        return list;
     }
 
-    private void showList() {
-        rvLessons.setVisibility(View.VISIBLE);
-        tvEmpty.setVisibility(View.GONE);
+    private List<Lesson> getSection2() {
+        List<Lesson> list = new ArrayList<>();
+        list.add(new Lesson(3, "Переменные"));
+        list.add(new Lesson(4, "Типы данных"));
+        return list;
     }
 
-    private void showEmpty(String text) {
-        rvLessons.setVisibility(View.GONE);
-        tvEmpty.setVisibility(View.VISIBLE);
-        tvEmpty.setText(text);
+    private List<Lesson> getSection3() {
+        List<Lesson> list = new ArrayList<>();
+        list.add(new Lesson(5, "Условия"));
+        list.add(new Lesson(6, "Циклы"));
+        return list;
     }
 
-    private void showError(String text) {
-        Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    private List<Lesson> getFinalSection() {
+        List<Lesson> list = new ArrayList<>();
+        list.add(new Lesson(7, "Итоговый тест"));
+        return list;
     }
 }

@@ -58,6 +58,7 @@
             android:theme="@style/Theme.CodeCraft.NoActionBar"
             android:screenOrientation="portrait" />
 
+
     </application>
 
 </manifest>
