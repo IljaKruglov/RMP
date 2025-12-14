@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Разрешаем HTTP для локального сервера (OpenServer) -->
     <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">localhost</domain>
-        <domain includeSubdomains="true">10.0.2.2</domain> <!-- Эмулятор -->
-        <domain includeSubdomains="true">192.168.</domain> <!-- Локальная сеть -->
-        <domain includeSubdomains="true">172.16.</domain> <!-- Локальная сеть -->
-        <domain includeSubdomains="true">YOUR_SERVER_IP</domain> <!-- Ваш IP -->
+        <domain>10.0.2.2</domain>
+        <domain>localhost</domain>
     </domain-config>
-
-    <!-- Базовые настройки -->
-    <base-config cleartextTrafficPermitted="false">
-        <trust-anchors>
-            <certificates src="system" />
-            <certificates src="user" />
-        </trust-anchors>
-    </base-config>
 </network-security-config>
