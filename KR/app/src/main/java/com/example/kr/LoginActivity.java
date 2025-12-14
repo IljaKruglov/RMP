@@ -1,17 +1,20 @@
 package com.example.kr;
+import android.widget.TextView;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
+
 public class LoginActivity extends AppCompatActivity {
 
-    EditText email, password;
-    Button btnLogin;
+    private TextInputEditText etEmail, etPassword;
+    private MaterialButton btnLogin;
+
     DatabaseHelper db;
 
     @Override
@@ -19,24 +22,29 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        db = new DatabaseHelper(this);
-
-        email = findViewById(R.id.etEmail);
-        password = findViewById(R.id.etPassword);
+        etEmail = findViewById(R.id.etEmail);
+        etPassword = findViewById(R.id.etPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
-        btnLogin.setOnClickListener(v -> {
-            boolean success = db.loginUser(
-                    email.getText().toString(),
-                    password.getText().toString()
-            );
+        db = new DatabaseHelper(this);
 
-            if (success) {
-                startActivity(new Intent(this, MainActivity.class));
+        btnLogin.setOnClickListener(v -> {
+            String email = etEmail.getText().toString().trim();
+            String password = etPassword.getText().toString().trim();
+
+            if (db.loginUser(email, password)) {
+                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                intent.putExtra("email", email);
+                startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, "Неверный email или пароль", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Неверный логин или пароль", Toast.LENGTH_SHORT).show();
             }
+        });
+        TextView tvRegister = findViewById(R.id.tvRegister);
+
+        tvRegister.setOnClickListener(v -> {
+            startActivity(new Intent(LoginActivity.this, RegistrationActivity.class));
         });
     }
 }

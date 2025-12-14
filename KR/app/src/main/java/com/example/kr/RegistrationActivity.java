@@ -27,16 +27,27 @@ public class RegistrationActivity extends AppCompatActivity {
         btnRegister = findViewById(R.id.btnRegister);
 
         btnRegister.setOnClickListener(v -> {
+            String emailText = email.getText().toString().trim();
+            String passwordText = password.getText().toString().trim();
+            String firstNameText = firstName.getText().toString().trim();
+            String lastNameText = lastName.getText().toString().trim();
+
+            if (emailText.isEmpty() || passwordText.isEmpty()
+                    || firstNameText.isEmpty() || lastNameText.isEmpty()) {
+                Toast.makeText(this, "Заполните все поля", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             boolean success = db.registerUser(
-                    email.getText().toString(),
-                    password.getText().toString(),
-                    firstName.getText().toString(),
-                    lastName.getText().toString()
+                    emailText,
+                    passwordText,
+                    firstNameText,
+                    lastNameText
             );
 
             if (success) {
                 Toast.makeText(this, "Регистрация успешна", Toast.LENGTH_SHORT).show();
-                finish();
+                finish(); // возврат на LoginActivity
             } else {
                 Toast.makeText(this, "Пользователь уже существует", Toast.LENGTH_SHORT).show();
             }

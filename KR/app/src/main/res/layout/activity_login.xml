@@ -106,7 +106,9 @@
                     android:layout_height="wrap_content"
                     android:text="Нет аккаунта? Зарегистрироваться"
                     android:textColor="@color/primary"
-                    android:layout_gravity="center"/>
+                    android:layout_gravity="center"
+                    android:clickable="true"
+                    android:focusable="true"/>
 
                 <!-- Прогресс бар -->
                 <ProgressBar

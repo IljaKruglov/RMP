@@ -12,47 +12,31 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- App Bar -->
-        <LinearLayout
+        <!-- Заголовок -->
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="32dp">
+            android:text="Личный кабинет"
+            android:textColor="@color/primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
 
-            <!-- Заголовок -->
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Личный кабинет"
-                android:textColor="@color/primary"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:layout_marginStart="8dp"/>
-
-            <!-- Пустой элемент для выравнивания -->
-            <View
-                android:layout_width="48dp"
-                android:layout_height="48dp"/>
-
-        </LinearLayout>
-
-        <!-- Основной контейнер профиля -->
+        <!-- Карточка профиля -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="20dp"
-            app:cardElevation="6dp"
-            android:layout_marginBottom="24dp">
+            app:cardElevation="6dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="32dp">
+                android:padding="24dp">
 
+                <!-- Аватар -->
                 <!-- Аватар пользователя -->
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -66,170 +50,114 @@
                         android:layout_centerHorizontal="true"
                         android:gravity="center">
 
-                        <!-- Контейнер для аватара -->
-                        <FrameLayout
-                            android:layout_width="150dp"
-                            android:layout_height="150dp"
-                            android:layout_marginBottom="16dp">
+                        <!-- Аватар -->
+                        <ImageView
+                            android:id="@+id/ivAvatar"
+                            android:layout_width="140dp"
+                            android:layout_height="140dp"
+                            android:src="@drawable/ic_avatar_placeholder"
+                            android:scaleType="centerCrop"
+                            android:background="@drawable/avatar_bg"
+                            android:clickable="true"
+                            android:focusable="true"/>
 
-
-
-                        </FrameLayout>
-
-                        <!-- Подсказка под аватаром -->
+                        <!-- Ссылка загрузки -->
                         <TextView
-                            android:id="@+id/tvAvatarHint"
+                            android:id="@+id/tvUploadPhoto"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Нажмите для загрузки"
+                            android:text="Загрузить фото"
                             android:textColor="@color/primary"
                             android:textSize="14sp"
-                            android:visibility="visible"/>
+                            android:layout_marginTop="12dp"
+                            android:clickable="true"
+                            android:focusable="true"/>
 
                     </LinearLayout>
 
                 </RelativeLayout>
 
-                <!-- Заголовок личных данных -->
-                <TextView
-                    android:layout_width="wrap_content"
+
+                <!-- Имя -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Личные данные"
-                    android:textColor="@color/primary"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etFirstName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Имя"
+                        android:enabled="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Фамилия -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etLastName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Фамилия"
+                        android:enabled="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Email -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="24dp"
-                    android:drawablePadding="8dp"
-                    android:drawableStart="@drawable/ic_arrow_back"/>
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-                <!-- Форма с данными пользователя -->
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Email"
+                        android:enabled="false"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Кнопки редактирования -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginBottom="32dp">
-
-                    <!-- Имя -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilFirstName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        app:startIconDrawable="@drawable/ic_arrow_back"
-                        app:startIconTint="@color/primary">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etFirstName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Имя"
-                            android:inputType="textPersonName"
-                            android:enabled="false"/>
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Фамилия -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilLastName"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        app:startIconDrawable="@drawable/ic_arrow_back"
-                        app:startIconTint="@color/primary">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etLastName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Фамилия"
-                            android:inputType="textPersonName"
-                            android:enabled="false"/>
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <!-- Email -->
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilEmail"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="24dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                        app:startIconDrawable="@drawable/ic_arrow_back"
-                        app:startIconTint="@color/primary">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etEmail"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="Email"
-                            android:inputType="textEmailAddress"
-                            android:enabled="false"/>
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                </LinearLayout>
-
-                <!-- Кнопки действий -->
-                <LinearLayout
-                    android:id="@+id/llEditButtons"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:orientation="horizontal"
-                    android:gravity="center_horizontal"
-                    android:layout_marginBottom="24dp">
+                    android:layout_marginBottom="16dp">
 
-                    <!-- Кнопка редактирования -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnEdit"
                         android:layout_width="wrap_content"
                         android:layout_height="56dp"
-                        android:text="Редактировать профиль"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
-                        app:cornerRadius="28dp"
+                        android:text="Редактировать"
                         android:backgroundTint="@color/primary"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="24dp"
-                        android:paddingEnd="24dp"/>
+                        app:cornerRadius="28dp"/>
 
-                    <!-- Кнопка сохранения -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSave"
                         android:layout_width="wrap_content"
                         android:layout_height="56dp"
-                        android:text="Сохранить изменения"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
-                        app:cornerRadius="28dp"
+                        android:text="Сохранить"
+                        android:layout_marginStart="8dp"
                         android:backgroundTint="@color/success"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="24dp"
-                        android:paddingEnd="24dp"
+                        app:cornerRadius="28dp"
                         android:visibility="gone"/>
 
-                    <!-- Кнопка отмены -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCancel"
                         android:layout_width="wrap_content"
                         android:layout_height="56dp"
                         android:text="Отмена"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="@color/danger"
                         app:cornerRadius="28dp"
-                        android:backgroundTint="#6c757d"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="24dp"
-                        android:paddingEnd="24dp"
                         android:visibility="gone"/>
-
                 </LinearLayout>
 
                 <!-- Кнопка выхода -->
@@ -238,31 +166,24 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:text="Выйти из аккаунта"
-                    android:textSize="16sp"
-                    app:icon="@drawable/ic_arrow_back"
-                    app:iconGravity="start"
-                    app:cornerRadius="28dp"
                     android:backgroundTint="@color/danger"
-                    app:iconPadding="8dp"
-                    app:iconTint="@android:color/white"/>
+                    app:cornerRadius="28dp"/>
 
-                <!-- Прогресс бар -->
+                <!-- Progress -->
                 <ProgressBar
                     android:id="@+id/progressBar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginTop="16dp"
                     android:visibility="gone"/>
 
-                <!-- Сообщение об ошибке -->
+                <!-- Ошибка -->
                 <TextView
                     android:id="@+id/tvError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/danger"
                     android:gravity="center"
-                    android:layout_marginTop="8dp"
                     android:visibility="gone"/>
 
             </LinearLayout>
