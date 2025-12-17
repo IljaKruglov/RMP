@@ -1,20 +1,11 @@
 package com.example.kr.models;
 
 public class Paragraph {
+    public String title;
+    public String text;
 
-    private String title;
-    private String content;
-
-    public Paragraph(String title, String content) {
+    public Paragraph(String title, String text) {
         this.title = title;
-        this.content = content;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getContent() {
-        return content;
+        this.text = text;
     }
 }

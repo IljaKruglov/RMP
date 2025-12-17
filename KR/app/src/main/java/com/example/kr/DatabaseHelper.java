@@ -5,16 +5,16 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
 import com.example.kr.models.User;
-
-
 
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "kr.db";
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
 
     public static final String TABLE_USERS = "users";
+    public static final String TABLE_PROGRESS = "lesson_progress";
 
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -22,61 +22,82 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        String CREATE_USERS_TABLE =
+
+        // ---------- USERS ----------
+        db.execSQL(
                 "CREATE TABLE users (" +
-                        "email TEXT PRIMARY KEY, " +
-                        "password TEXT, " +
-                        "first_name TEXT, " +
-                        "last_name TEXT, " +
+                        "email TEXT PRIMARY KEY," +
+                        "password TEXT," +
+                        "first_name TEXT," +
+                        "last_name TEXT," +
                         "photo_uri TEXT" +
-                        ")";
-        db.execSQL(CREATE_USERS_TABLE);
+                        ")"
+        );
+
+        // ---------- LESSON PROGRESS ----------
+        db.execSQL(
+                "CREATE TABLE lesson_progress (" +
+                        "email TEXT," +
+                        "lesson_id INTEGER," +
+                        "PRIMARY KEY(email, lesson_id)" +
+                        ")"
+        );
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PROGRESS);
         onCreate(db);
     }
 
-    // ===== РЕГИСТРАЦИЯ =====
+    // ================= AUTH =================
+
     public boolean registerUser(String email, String password, String firstName, String lastName) {
-        SQLiteDatabase db = this.getWritableDatabase();
+        SQLiteDatabase db = getWritableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT email FROM users WHERE email = ?",
+                new String[]{email}
+        );
+
+        if (cursor.moveToFirst()) {
+            cursor.close();
+            return false;
+        }
+        cursor.close();
 
         ContentValues values = new ContentValues();
         values.put("email", email);
         values.put("password", password);
         values.put("first_name", firstName);
         values.put("last_name", lastName);
+        values.put("photo_uri", (String) null);
 
-        long result = db.insert(TABLE_USERS, null, values);
-        return result != -1;
+        db.insert(TABLE_USERS, null, values);
+        return true;
     }
 
-    // ===== АВТОРИЗАЦИЯ =====
     public boolean loginUser(String email, String password) {
-        SQLiteDatabase db = this.getReadableDatabase();
+        SQLiteDatabase db = getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM " + TABLE_USERS + " WHERE email=? AND password=?",
+                "SELECT email FROM users WHERE email=? AND password=?",
                 new String[]{email, password}
         );
 
-        boolean exists = cursor.getCount() > 0;
+        boolean ok = cursor.moveToFirst();
         cursor.close();
-
-        return exists;
+        return ok;
     }
 
-    // Регистрация пользователя
+    // ================= USER =================
 
-
-    // Получение пользователя по email
     public User getUserByEmail(String email) {
-        SQLiteDatabase db = this.getReadableDatabase();
+        SQLiteDatabase db = getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                "SELECT email, first_name, last_name, photo_uri FROM users WHERE email = ?",
+                "SELECT email, first_name, last_name, photo_uri FROM users WHERE email=?",
                 new String[]{email}
         );
 
@@ -95,24 +116,54 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return null;
     }
 
-    // Обновление фото пользователя
-    public void updateUserPhoto(String email, String photoUri) {
-        SQLiteDatabase db = this.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("photo_uri", photoUri);
-
-        db.update("users", values, "email = ?", new String[]{email});
-    }
-
-    // ===== ОБНОВЛЕНИЕ ПРОФИЛЯ =====
     public void updateUserProfile(String email, String firstName, String lastName) {
-        SQLiteDatabase db = this.getWritableDatabase();
+        SQLiteDatabase db = getWritableDatabase();
+
         ContentValues values = new ContentValues();
         values.put("first_name", firstName);
         values.put("last_name", lastName);
-        db.update("users", values, "email = ?", new String[]{email});
+
+        db.update(TABLE_USERS, values, "email=?", new String[]{email});
     }
 
+    // 🔥 ВОТ ОН — МЕТОД ДЛЯ АВАТАРКИ
+    public void updateUserPhoto(String email, String photoUri) {
+        SQLiteDatabase db = getWritableDatabase();
 
+        ContentValues values = new ContentValues();
+        values.put("photo_uri", photoUri);
+
+        db.update(TABLE_USERS, values, "email=?", new String[]{email});
+    }
+
+    // ================= LESSONS =================
+
+    public void completeLesson(String email, int lessonId) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("email", email);
+        values.put("lesson_id", lessonId);
+
+        db.insertWithOnConflict(
+                TABLE_PROGRESS,
+                null,
+                values,
+                SQLiteDatabase.CONFLICT_IGNORE
+        );
+    }
+
+    public boolean isLessonAvailable(String email, int lessonId) {
+        if (lessonId == 1) return true;
+
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery(
+                "SELECT lesson_id FROM lesson_progress WHERE email=? AND lesson_id=?",
+                new String[]{email, String.valueOf(lessonId - 1)}
+        );
+
+        boolean available = cursor.moveToFirst();
+        cursor.close();
+        return available;
+    }
 }
-

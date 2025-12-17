@@ -1,51 +1,76 @@
 package com.example.kr;
 
 import android.os.Bundle;
-import android.webkit.WebView;
 import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.kr.data.LessonLoader;
+import com.example.kr.models.Lesson;
+import com.example.kr.models.Paragraph;
+
 public class LessonActivity extends AppCompatActivity {
 
-    private WebView webView;
-    private Button btnPrev, btnNext;
-    public static final String EXTRA_LESSON = "extra_lesson";
+    TextView tvTitle, tvText;
+    Button btnNext, btnPrev;
 
-
-    private int currentPage = 1;
-    private final int TOTAL_PAGES = 5;
+    Lesson lesson;
+    int index = 0;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
         setContentView(R.layout.activity_lesson);
 
-        webView = findViewById(R.id.webView);
-        btnPrev = findViewById(R.id.btnPrev);
+        tvTitle = findViewById(R.id.tvTitle);
+        tvText = findViewById(R.id.tvText);
         btnNext = findViewById(R.id.btnNext);
+        btnPrev = findViewById(R.id.btnPrev);
 
-        webView.getSettings().setJavaScriptEnabled(false);
+        String file = getIntent().getStringExtra("lesson_file");
+        Log.e("LESSON_PATH", "Received path = [" + file + "]");
+        lesson = LessonLoader.load(this, file);
 
-        loadPage();
+        if (lesson == null) {
+            Toast.makeText(this, "Урок не загружен", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
-        btnPrev.setOnClickListener(v -> {
-            if (currentPage > 1) {
-                currentPage--;
-                loadPage();
+        if (lesson.paragraphs == null || lesson.paragraphs.isEmpty()) {
+            Toast.makeText(this, "Урок пустой", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
+        index = 0;
+        show();
+
+
+        btnNext.setOnClickListener(v -> {
+            if (index < lesson.paragraphs.size() - 1) {
+                index++;
+                show();
             }
         });
 
-        btnNext.setOnClickListener(v -> {
-            if (currentPage < TOTAL_PAGES) {
-                currentPage++;
-                loadPage();
+        btnPrev.setOnClickListener(v -> {
+            if (index > 0) {
+                index--;
+                show();
             }
         });
     }
 
-    private void loadPage() {
-        String path = "file:///android_asset/lessons/lesson_1_1/" + currentPage + ".html";
-        webView.loadUrl(path);
+    void show() {
+        Paragraph p = lesson.paragraphs.get(index);
+        tvTitle.setText(p.title);
+        tvText.setText(p.text);
+
+        btnPrev.setEnabled(index > 0);
+        btnNext.setEnabled(index < lesson.paragraphs.size() - 1);
     }
 }

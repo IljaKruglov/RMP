@@ -5,59 +5,61 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.example.kr.models.Lesson;
-import com.google.gson.Gson;
+import android.util.Log;
+import com.example.kr.models.LessonItem;
 
 import java.util.List;
 
-public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.LessonViewHolder> {
+public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.Holder> {
 
     private final Context context;
-    private final List<Lesson> lessonList;
+    private final List<LessonItem> lessons;
 
-    public LessonAdapter(Context context, List<Lesson> lessonList) {
+    public LessonAdapter(Context context, List<LessonItem> lessons) {
         this.context = context;
-        this.lessonList = lessonList;
+        this.lessons = lessons;
+        Log.e("LESSON_ADAPTER", "Adapter created, size=" + lessons.size());
     }
 
     @NonNull
     @Override
-    public LessonViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.item_lesson, parent, false);
-        return new LessonViewHolder(view);
+    public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View v = LayoutInflater.from(context)
+                .inflate(android.R.layout.simple_list_item_1, parent, false);
+        return new Holder(v);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull LessonViewHolder holder, int position) {
-        Lesson lesson = lessonList.get(position);
-        holder.tvTitle.setText(lesson.getTitle());
-        holder.lessonContainer.setOnClickListener(v -> {
-            Intent intent = new Intent(context, LessonActivity.class);
-            String json = new Gson().toJson(lesson);
-            intent.putExtra(LessonActivity.EXTRA_LESSON, json);
-            context.startActivity(intent);
+    public void onBindViewHolder(@NonNull Holder h, int pos) {
+        LessonItem lesson = lessons.get(pos);
+        h.text.setText(lesson.title);
+
+        h.itemView.setOnClickListener(v -> {
+            Intent i = new Intent(context, LessonActivity.class);
+            i.putExtra("lesson_file", lesson.file);
+
+            // 🔥 ЛОГ ДЛЯ КОНТРОЛЯ
+            android.util.Log.e("LESSON_PATH", "Send path = [" + lesson.file + "]");
+
+            context.startActivity(i);
         });
     }
 
     @Override
     public int getItemCount() {
-        return lessonList.size();
+        return lessons.size();
     }
 
-    public static class LessonViewHolder extends RecyclerView.ViewHolder {
-        TextView tvTitle, tvSection;
-        LinearLayout lessonContainer;
-        public LessonViewHolder(@NonNull View itemView) {
-            super(itemView);
-            tvTitle = itemView.findViewById(R.id.tvLessonTitle);
-            tvSection = itemView.findViewById(R.id.tvLessonSection);
-            lessonContainer = itemView.findViewById(R.id.lessonContainer);
+    static class Holder extends RecyclerView.ViewHolder {
+        TextView text;
+
+        Holder(View v) {
+            super(v);
+            text = v.findViewById(android.R.id.text1);
         }
     }
 }

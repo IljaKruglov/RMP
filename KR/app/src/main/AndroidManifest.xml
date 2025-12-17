@@ -13,6 +13,12 @@
             android:name=".PersonalAccountActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".LessonActivity"
+            android:exported="false"/>
+        <activity
+            android:name=".LessonsActivity"
+            android:exported="false" />
         <!-- Главный экран -->
         <activity
             android:name=".MainActivity"
@@ -33,6 +39,8 @@
         <activity
             android:name=".RegistrationActivity"
             android:exported="false" />
+
+
 
     </application>
 </manifest>
