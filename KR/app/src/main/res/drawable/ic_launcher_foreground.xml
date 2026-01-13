@@ -1,7 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Шестиугольник (фон, как в оригинале) -->
     <path
-        android:fillColor="@color/white"
-        android:pathData="M54,12a42,42 0 1,0 0,84a42,42 0 1,0 0,-84z"/>
+        android:fillColor="#0A73C9"
+        android:pathData="
+            M54,4
+            L94,27
+            L94,81
+            L54,104
+            L14,81
+            L14,27
+            Z"/>
+
+    <!-- Буква C — ЧИСТАЯ ДУГА (без срезов) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M60,30
+            A24,24 0 1,0 60,78
+            A18,18 0 1,1 60,42
+            Z"/>
+
+    <!-- Плюс 1 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M70,46
+            h6 v6
+            h6 v6
+            h-6 v6
+            h-6 v-6
+            h-6 v-6
+            h6
+            Z"/>
+
+    <!-- Плюс 2 (разнесён) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+            M84,46
+            h6 v6
+            h6 v6
+            h-6 v6
+            h-6 v-6
+            h-6 v-6
+            h6
+            Z"/>
 </vector>

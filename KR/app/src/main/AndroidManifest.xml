@@ -5,10 +5,11 @@
     <application
         android:allowBackup="true"
         android:label="KR"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
         android:supportsRtl="true">
 
-        <!-- Личный кабинет -->
         <activity
             android:name=".PersonalAccountActivity"
             android:exported="false" />
@@ -16,15 +17,14 @@
         <activity
             android:name=".LessonActivity"
             android:exported="false"/>
-        <activity
-            android:name=".LessonsActivity"
-            android:exported="false" />
-        <!-- Главный экран -->
+
+
+
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
-        <!-- СТАРТОВЫЙ ЭКРАН -->
+        <!-- LAUNCHER -->
         <activity
             android:name=".LoginActivity"
             android:exported="true">
@@ -40,6 +40,7 @@
             android:name=".RegistrationActivity"
             android:exported="false" />
 
+        <activity android:name=".TestActivity" />
 
 
     </application>

@@ -9,4 +9,12 @@
     <color name="muted">#757575</color>
     <color name="danger">#D32F2F</color>
     <color name="success">#388E3C</color>
+    <color name="text_lesson">#000000</color>
+    <color name="header">#FFFFFF</color>
+
+    <color name="button_background">#1E88E5</color>  <!-- Синий фон -->
+    <color name="button_text">#FFFFFF</color>
+
+    <color name="logo_bg">#0A73C9</color>
+    <color name="logo_fg">#FFFFFF</color>
 </resources>

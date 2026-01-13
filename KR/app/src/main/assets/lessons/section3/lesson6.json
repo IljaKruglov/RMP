@@ -1,0 +1,29 @@
+{
+  "title": "Функции в C++",
+  "paragraphs": [
+    {
+      "title": "Что такое функции",
+      "text": "Функции - это основные строительные блоки программы на C++, которые позволяют:\n• Структурировать код на логические части\n• Избегать дублирования кода\n• Упрощать чтение и поддержку программы\n• Повторно использовать код\n\nПример:\nint sum(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int result = sum(5, 3);\n    cout << \"Сумма: \" << result;\n    return 0;\n}"
+    },
+    {
+      "title": "Синтаксис функций",
+      "text": "Функция состоит из:\n1. Тип возвращаемого значения (void если ничего не возвращает)\n2. Имя функции\n3. Параметры в скобках (через запятую)\n4. Тело функции в фигурных скобках\n\nПримеры:\nint multiply(int x, int y) { return x * y; }\nvoid printMessage(string message) { cout << message << endl; }\nint getRandomNumber() { return rand() % 100; }\n\nПрототип функции:\ndouble calculateCircleArea(double radius);\nvoid printArray(int arr[], int size);"
+    },
+    {
+      "title": "Передача параметров",
+      "text": "Способы передачи параметров:\n\n// По значению\nvoid modifyValue(int num) { num = 10; }\n\n// По указателю\nvoid modifyPointer(int* num) { *num = 10; }\n\n// По ссылке\nvoid modifyReference(int &num) { num = 10; }\n\nПример использования:\nint a = 5;\nmodifyValue(a); // a останется 5\nmodifyPointer(&a); // a станет 10\nmodifyReference(a); // a снова станет 10\n\nПараметры по умолчанию:\nvoid print(string text, int times = 1) { for (int i = 0; i < times; i++) cout << text << endl; }\nprint(\"Hello\"); // 1 раз\nprint(\"Hi\", 3); // 3 раза"
+    },
+    {
+      "title": "Возврат значений",
+      "text": "Функции могут возвращать значения через return:\n\nint square(int x) { return x * x; }\n\nПосле выполнения return функция немедленно завершает работу."
+    },
+    {
+      "title": "Практическое задание",
+      "text": "Задача: Калькулятор матриц\n\nНапишите программу, которая:\n1. Создает две матрицы 3x3\n2. Реализует функции для:\n   • Заполнения матрицы случайными числами\n   • Вывода матрицы на экран\n   • Сложения двух матриц\n   • Умножения матрицы на число\n   • Проверки, является ли матрица единичной\n3. Демонстрирует работу всех функций\n\nПример функций:\nvoid fillRandom(int matrix[SIZE][SIZE], int min, int max);\nvoid printMatrix(int matrix[SIZE][SIZE]);\nvoid addMatrices(int a[SIZE][SIZE], int b[SIZE][SIZE], int result[SIZE][SIZE]);\nvoid multiplyByScalar(int matrix[SIZE][SIZE], int scalar, int result[SIZE][SIZE]);\nbool isIdentityMatrix(int matrix[SIZE][SIZE]);"
+    },
+    {
+      "title": "Итоги",
+      "text": "Мы подробно изучили функции в C++:\n\n• Синтаксис объявления и определения функций\n• Способы передачи параметров (по значению, указателю, ссылке)\n• Возврат значений из функций\n• Параметры по умолчанию\n• Рекурсивные функции\n\nПравильное использование функций делает код более организованным, читаемым и поддерживаемым."
+    }
+  ]
+}

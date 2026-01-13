@@ -2,14 +2,12 @@ package com.example.kr;
 
 import android.content.Context;
 import android.content.Intent;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.view.*;
+import android.widget.*;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import android.util.Log;
+
 import com.example.kr.models.LessonItem;
 
 import java.util.List;
@@ -17,49 +15,75 @@ import java.util.List;
 public class LessonAdapter extends RecyclerView.Adapter<LessonAdapter.Holder> {
 
     private final Context context;
-    private final List<LessonItem> lessons;
+    private final List<LessonItem> items;
+    private final String email;
+    private final DatabaseHelper db;
 
-    public LessonAdapter(Context context, List<LessonItem> lessons) {
+    public LessonAdapter(Context context, List<LessonItem> items, String email) {
         this.context = context;
-        this.lessons = lessons;
-        Log.e("LESSON_ADAPTER", "Adapter created, size=" + lessons.size());
+        this.items = items;
+        this.email = email;
+        this.db = new DatabaseHelper(context);
     }
 
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(context)
-                .inflate(android.R.layout.simple_list_item_1, parent, false);
+                .inflate(R.layout.item_lesson, parent, false);
         return new Holder(v);
     }
 
     @Override
     public void onBindViewHolder(@NonNull Holder h, int pos) {
-        LessonItem lesson = lessons.get(pos);
-        h.text.setText(lesson.title);
+        LessonItem item = items.get(pos);
+        h.title.setText(item.title);
 
-        h.itemView.setOnClickListener(v -> {
-            Intent i = new Intent(context, LessonActivity.class);
-            i.putExtra("lesson_file", lesson.file);
+        boolean available;
 
-            // 🔥 ЛОГ ДЛЯ КОНТРОЛЯ
-            android.util.Log.e("LESSON_PATH", "Send path = [" + lesson.file + "]");
+        if (!item.isTest) {
+            // Для урока проверяем доступность
+            available = db.isLessonAvailable(email, item.id);
+        } else {
+            // Для теста проверяем доступность
+            available = db.isTestAvailable(email, item.id);
+        }
 
-            context.startActivity(i);
-        });
+        if (!available) {
+            h.lock.setVisibility(View.VISIBLE);
+            h.itemView.setAlpha(0.4f);
+            h.itemView.setOnClickListener(v ->
+                    Toast.makeText(context, "Контент заблокирован", Toast.LENGTH_SHORT).show()
+            );
+        } else {
+            h.lock.setVisibility(View.GONE);
+            h.itemView.setAlpha(1f);
+            h.itemView.setOnClickListener(v -> {
+                Intent i = item.isTest
+                        ? new Intent(context, TestActivity.class)
+                        : new Intent(context, LessonActivity.class);
+
+                i.putExtra("file", item.file);
+                i.putExtra("lessonId", item.id);
+                i.putExtra("email", email);
+                context.startActivity(i);
+            });
+        }
     }
 
     @Override
     public int getItemCount() {
-        return lessons.size();
+        return items.size();
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        TextView text;
+        TextView title;
+        ImageView lock;
 
         Holder(View v) {
             super(v);
-            text = v.findViewById(android.R.id.text1);
+            title = v.findViewById(R.id.tvTitle);
+            lock = v.findViewById(R.id.ivLock);
         }
     }
 }

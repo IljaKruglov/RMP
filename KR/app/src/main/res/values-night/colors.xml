@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <color name="primary">#7986CB</color>
-    <color name="secondary">#FFB74D</color>
+    <color name="primary">#64B5F6</color>
+    <color name="primary_variant">#90CAF9</color>
+    <color name="secondary">#FFD54F</color>
     <color name="light">#121212</color>
     <color name="dark">#E0E0E0</color>
-    <color name="white">#FFFFFF</color>
-    <color name="success">#66BB6A</color>
-    <color name="danger">#EF5350</color>
+    <color name="white">#121212</color>
+    <color name="muted">#B0B0B0</color>
+    <color name="danger">#EF9A9A</color>
+    <color name="success">#A5D6A7</color>
+    <color name="text_lesson">#FFFFFF</color>
+    <color name="header">#222222</color>
 
+    <color name="button_background">#1E88E5</color>  <!-- Синий фон -->
+    <color name="button_text">#FFFFFF</color>
+
+    <color name="logo_bg">#FFFFFF</color>
+    <color name="logo_fg">#0A73C9</color>
 </resources>

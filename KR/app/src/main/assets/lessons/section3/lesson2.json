@@ -1,0 +1,29 @@
+{
+    "title": "Перебор массива в C++",
+    "paragraphs": [
+        {
+            "title": "Что такое перебор массива",
+            "text": "Перебор (итерация) массива — это процесс последовательного обращения к каждому элементу массива. Основные способы:\n\n• Цикл for с индексом\n• Цикл for на основе диапазона (range-based for)\n• Цикл while с индексом\n\nПример перебора с помощью классического for:\nint numbers[5] = {10, 20, 30, 40, 50};\nfor (int i = 0; i < 5; i++) {\n    cout << numbers[i] << \" \";\n}"
+        },
+        {
+            "title": "Цикл for с индексом",
+            "text": "Классический способ перебора с использованием индекса.\n\nПример:\ndouble prices[4] = {99.99, 149.50, 199.00, 49.95};\n\n// Вывод всех элементов\nfor (int i = 0; i < 4; i++) {\n    cout << \"Цена #\" << i+1 << \": \" << prices[i] << endl;\n}\n\n// Поиск максимального элемента\ndouble max = prices[0];\nfor (int i = 1; i < 4; i++) {\n    if (prices[i] > max) {\n        max = prices[i];\n    }\n}\n\nВажно правильно задавать границы цикла (от 0 до размера массива - 1)."
+        },
+        {
+            "title": "Range-based for цикл",
+            "text": "Упрощенный синтаксис перебора (C++11 и выше). Удобен, когда не нужен индекс.\n\nПример:\nstring colors[] = {\"красный\", \"зеленый\", \"синий\"};\n\n// Перебор элементов\nfor (string color : colors) {\n    cout << color << \" \";\n}\n\n// Перебор с изменением элементов\nfor (string &color : colors) {\n    color[0] = toupper(color[0]);\n}\n\n// Использование auto\nfor (auto color : colors) {\n    cout << color << \" \";\n}"
+        },
+        {
+            "title": "Цикл while для перебора",
+            "text": "Альтернатива с использованием цикла while.\n\nПример:\nchar letters[6] = {'A', 'B', 'C', 'D', 'E', 'F'};\nint index = 0;\n\nwhile (index < 6) {\n    cout << letters[index] << \" \";\n    index++;\n}\n\n// Обратный перебор\nint j = 5;\nwhile (j >= 0) {\n    cout << letters[j] << \" \";\n    j--;\n}\n\nПолезен, когда условие остановки сложнее простого счетчика."
+        },
+        {
+            "title": "Практическое задание",
+            "text": "Задача: Анализ данных массива\n\nНапишите программу, которая:\n1. Создает массив из 10 случайных чисел от 1 до 100\n2. Находит минимальное и максимальное значения\n3. Вычисляет сумму и среднее арифметическое\n4. Выводит все результаты (используя разные способы перебора)\n\nПример решения:\n#include <iostream>\n#include <cstdlib>\n#include <ctime>\nusing namespace std;\n\nint main() {\n    const int SIZE = 10;\n    int nums[SIZE];\n    srand(time(0));\n\n    for (int i = 0; i < SIZE; i++) {\n        nums[i] = rand() % 100 + 1;\n    }\n\n    int min = nums[0], max = nums[0];\n    for (int i = 1; i < SIZE; i++) {\n        if (nums[i] < min) min = nums[i];\n        if (nums[i] > max) max = nums[i];\n    }\n\n    int sum = 0, j = 0;\n    while (j < SIZE) {\n        sum += nums[j];\n        j++;\n    }\n\n    double average = static_cast<double>(sum) / SIZE;\n\n    cout << \"Массив: \";\n    for (int num : nums) {\n        cout << num << \" \";\n    }\n\n    cout << \"\\nMin: \" << min << \", Max: \" << max;\n    cout << \"\\nСумма: \" << sum << \", Среднее: \" << average;\n    return 0;\n}"
+        },
+        {
+            "title": "Итоги",
+            "text": "Мы изучили различные способы перебора массивов:\n\n• Классический for с индексом — полный контроль\n• Range-based for — простота и читаемость\n• Цикл while — гибкость в условиях\n\nВыбор способа зависит от конкретной задачи и личных предпочтений."
+        }
+    ]
+}

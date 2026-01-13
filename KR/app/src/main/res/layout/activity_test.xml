@@ -1,283 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/light">
+    android:layout_height="match_parent">
 
-    <!-- App Bar с навигацией -->
-    <com.google.android.material.appbar.AppBarLayout
+    <TextView
+        android:id="@+id/tvQuestion"
+        android:textSize="20sp"
+        android:textStyle="bold"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
-        app:elevation="4dp">
+        android:layout_marginBottom="16dp"/>
 
-        <androidx.appcompat.widget.Toolbar
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@android:color/white">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-
-
-                <!-- Название теста -->
-                <TextView
-                    android:id="@+id/tvTestTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Тест"
-                    android:textColor="@color/primary"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:maxLines="1"
-                    android:ellipsize="end"/>
-
-            </LinearLayout>
-
-        </androidx.appcompat.widget.Toolbar>
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <!-- Основной контент теста -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nestedScrollView"
+    <RadioGroup
+        android:id="@+id/rgAnswers"
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="wrap_content"/>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <!-- Контейнер для вопросов -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardQuestions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="15dp"
-                app:cardElevation="4dp"
-                android:visibility="visible">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="24dp">
-
-                    <!-- Прогресс теста -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="24dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Вопрос"
-                            android:textColor="@color/primary"
-                            android:textSize="16sp"
-                            android:textStyle="normal"/>
-
-                        <TextView
-                            android:id="@+id/tvProgress"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="1/10"
-                            android:textColor="@color/primary"
-                            android:textSize="16sp"
-                            android:textStyle="normal"
-                            android:gravity="end"/>
-
-                    </LinearLayout>
-
-                    <!-- Текст вопроса -->
-                    <TextView
-                        android:id="@+id/tvQuestion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Текст вопроса будет здесь"
-                        android:textColor="@color/dark"
-                        android:textSize="18sp"
-                        android:textStyle="normal"
-                        android:lineSpacingExtra="4dp"
-                        android:layout_marginBottom="24dp"/>
-
-                    <!-- Контейнер для вариантов ответов -->
-                    <LinearLayout
-                        android:id="@+id/containerAnswers"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="32dp">
-
-                        <!-- Варианты ответов будут добавляться динамически -->
-
-                    </LinearLayout>
-
-                    <!-- Панель навигации по вопросам -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_horizontal">
-
-                        <!-- Кнопка "Назад" -->
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnPrevQuestion"
-                            android:layout_width="0dp"
-                            android:layout_height="56dp"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="8dp"
-                            android:text="Назад"
-                            android:textSize="16sp"
-                            app:icon="@drawable/ic_arrow_back"
-                            app:iconGravity="start"
-                            app:cornerRadius="28dp"
-                            android:backgroundTint="@color/primary"
-                            app:iconPadding="4dp"
-                            app:iconTint="@android:color/white"/>
-
-                        <!-- Кнопка "Далее" -->
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnNextQuestion"
-                            android:layout_width="0dp"
-                            android:layout_height="56dp"
-                            android:layout_weight="1"
-                            android:layout_marginStart="8dp"
-                            android:text="Далее"
-                            android:textSize="16sp"
-                            app:icon="@drawable/ic_arrow_back"
-                            app:iconGravity="end"
-                            app:cornerRadius="28dp"
-                            android:backgroundTint="@color/primary"
-                            app:iconPadding="4dp"
-                            app:iconTint="@android:color/white"/>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-            <!-- Контейнер для результатов -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardResults"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="15dp"
-                app:cardElevation="4dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="32dp"
-                    android:gravity="center">
-
-
-
-                    <!-- Заголовок результата -->
-                    <TextView
-                        android:id="@+id/tvResultTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Результат теста"
-                        android:textColor="@color/primary"
-                        android:textSize="24sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="16dp"/>
-
-                    <!-- Статистика теста -->
-                    <TextView
-                        android:id="@+id/tvResultStats"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Правильных ответов: 0 из 0 (0%)"
-                        android:textColor="@color/dark"
-                        android:textSize="18sp"
-                        android:layout_marginBottom="8dp"/>
-
-                    <!-- Сообщение о результате -->
-                    <TextView
-                        android:id="@+id/tvResultMessage"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Сообщение о результате"
-                        android:textColor="#666666"
-                        android:textSize="16sp"
-                        android:layout_marginBottom="32dp"
-                        android:gravity="center"
-                        android:lineSpacingExtra="4dp"/>
-
-                    <!-- Кнопка сохранения прогресса -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSaveProgress"
-                        android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:text="Сохранить прогресс"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
-                        app:cornerRadius="28dp"
-                        android:backgroundTint="@color/success"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="32dp"
-                        android:paddingEnd="32dp"
-                        android:layout_marginBottom="16dp"/>
-
-                    <!-- Кнопка повторной попытки -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnRetryTest"
-                        android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:text="Попробовать снова"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
-                        app:cornerRadius="28dp"
-                        android:backgroundTint="@color/primary"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="32dp"
-                        android:paddingEnd="32dp"
-                        android:visibility="gone"/>
-
-                    <!-- Кнопка возврата к материалам -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnBackToMaterials"
-                        android:layout_width="wrap_content"
-                        android:layout_height="56dp"
-                        android:text="К материалам курса"
-                        android:textSize="16sp"
-                        app:icon="@drawable/ic_arrow_back"
-                        app:iconGravity="start"
-                        app:cornerRadius="28dp"
-                        android:backgroundTint="#6c757d"
-                        app:iconPadding="8dp"
-                        app:iconTint="@android:color/white"
-                        android:paddingStart="32dp"
-                        android:paddingEnd="32dp"/>
-
-                </LinearLayout>
-
-            </androidx.cardview.widget.CardView>
-
-        </LinearLayout>
-
-    </androidx.core.widget.NestedScrollView>
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNext"
+        android:text="Далее"
+        android:layout_marginTop="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:backgroundTint="@color/button_background"
+        android:textColor="@color/button_text"/>
+</LinearLayout>
